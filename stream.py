@@ -36,13 +36,17 @@ def play_stream(text: str, voice: str = "caramel-2-female"):
             if item is None:
                 break
             if isinstance(item, Exception):
-                raise item
-            stream.write(item)
+                stream.stop()
+                stream.close()
+                return f"error: {item.__str__}"
+            else:
+                stream.write(item)
         stream.stop()
         stream.close()
+        return f"you said: \"{text}\""
 
     threading.Thread(target=producer, daemon=True).start()
-    consumer()
+    return consumer()
 
 
 if __name__ == "__main__":

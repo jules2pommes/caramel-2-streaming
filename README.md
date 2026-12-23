@@ -173,6 +173,24 @@ To play audio while it's still being made, use `engine.stream(text, voice)`. It 
 
 Open http://127.0.0.1:7860, type some text, pick a voice and a tone, and press Generate. It works offline too.
 
+## stream voice
+
+```bash
+.venv/bin/python stream.py "Hi, hello there"
+```
+
+## MCP integration
+
+```json
+"mcpServers": {
+    "voice": {
+      "description": "Speak text aloud. This tool only works in English. Avoid numbers. Prefer short, human sentences.",
+      "command": "your/path/to/caramel-2/.venv/bin/python",
+      "args": ["your/path/to/caramel-2/voice_mcp.py"]
+    }
+  }
+```
+
 ## license
 
 Apache 2.0. You can use it, change it, fine-tune it and sell things made with it. If you share the model or something built from it, keep the [LICENSE](LICENSE) and [NOTICE](NOTICE) files and credit [Cloudy](https://cloudy.so).
